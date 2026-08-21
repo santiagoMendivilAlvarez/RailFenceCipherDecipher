@@ -22,13 +22,13 @@ def encryptRailFence(text: str, key: int) -> str:
     dir_down = False
     row, col = 0, 0
     
-    for i in range(len(text)): # 21
+    for i in range(len(text)):
         
         # check the direction of flow
         # reverse the direction if we've just
         # filled the top or bottom rail
-        if (row == 0) or (row == key - 1): # 2 = 1
-            dir_down = not dir_down # True
+        if (row == 0) or (row == key - 1):
+            dir_down = not dir_down
         
         # fill the corresponding alphabet
         rail[row][col] = text[i]
@@ -43,8 +43,8 @@ def encryptRailFence(text: str, key: int) -> str:
     # now we can construct the cipher
     # using the rail matrix
     result = []
-    for i in range(key): # 2
-        for j in range(len(text)): # 21
+    for i in range(key):
+        for j in range(len(text)):
             if rail[i][j] != '\n':
                 result.append(rail[i][j])
     return("" . join(result))
